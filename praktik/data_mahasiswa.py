@@ -32,6 +32,12 @@ def ubah_nilai(data, nim, nilai_baru):
         return True
     return False
 
+def hapus_mahasiswa(data, nim):
+    """Menghapus mahasiswa berdasarkan NIM. False jika NIM tidak ada."""
+    if nim in data:
+        data.pop(nim)
+        return True
+    return False
 
 def rata_rata_nilai(data):
     """Rata-rata nilai seluruh mahasiswa; 0 jika dictionary kosong."""
@@ -66,7 +72,11 @@ if __name__ == "__main__":
 
     print("--- Ubah nilai A002 menjadi 82 ---")
     ubah_nilai(data_mahasiswa, "A002", 82)
-
+    print("--- Hapus mahasiswa A004 ---")
+    if hapus_mahasiswa(data_mahasiswa, "A004"):
+        print("A004 berhasil dihapus")
+    else:
+        print("NIM A004 tidak ditemukan")
     print("--- Rekap ---")
     tampilkan_rekap(data_mahasiswa)
 
